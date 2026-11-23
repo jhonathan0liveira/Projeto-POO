@@ -1,0 +1,55 @@
+@startuml
+title Diagrama de Sequência - Turno de Ataque
+
+actor Jogador as user
+participant "GameController" as controller
+participant "PlayerRepository" as pRepo
+participant "MonstroRepository" as mRepo
+participant "jogador: Player" as player
+participant "inimigo: Monstro" as monstro
+
+== Preparação da Batalha ==
+
+user -> controller: iniciarBatalha(playerId, monstroId)
+activate controller
+
+controller -> pRepo: loadFromId(playerId)
+activate pRepo
+pRepo --> controller: jogador
+deactivate pRepo
+
+controller -> mRepo: loadFromId(monstroId)
+activate mRepo
+mRepo --> controller: inimigo"monstro"
+deactivate mRepo
+
+== Turno do Jogador ==
+
+user -> controller: usarHabilidade(id)
+controller -> player: atacar(id, inimigo)
+activate player
+
+note right of player
+  O método atacar utiliza o "id"
+  para identificar o dano da habilidade
+end note
+
+
+player -> monstro: getHp()
+activate monstro
+monstro --> player: hpAtual
+deactivate monstro
+
+
+player -> monstro: setHp(hpAtual - dano)
+activate monstro
+monstro --> player: void
+deactivate monstro
+
+player --> controller: statusDoAtaque
+deactivate player
+
+controller --> user: exibirResultado(dano, hpRestante)
+deactivate controller
+
+@enduml

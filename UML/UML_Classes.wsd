@@ -1,0 +1,166 @@
+@startuml
+title Diagrama de Classes - RPG
+
+left to right direction
+
+'Classes Principais
+abstract class Entidade {
+    #id: int
+    #lvl: int
+    #hp: int = 10
+    #hpMax: int = 10
+    #agility: int = 10
+    #str: int
+    #stm: int = 10
+    #stmMax: int = 10
+    + Entidade()
+    + getId(): int
+    + setId(id: int): void
+    + getLvl(): int
+    + setLvl(lvl: int): void
+    + getHp(): int
+    + setHp(hp: int): void
+    + getHpmax(): int
+    + setHpmax(hpMax: int): void
+    + getAgility(): int
+    + setAgility(agility: int): void
+    + getStr(): int
+    + setStr(str: int): void
+    + getStm(): int
+    + setStm(stm: int): void
+    + getStmMax(): int
+    + setStmMax(stmMax: int): void
+}
+
+class Player{
+    -name: String
+    -dinheiro: double
+    + Player()
+    + getName(): String
+    + setName(name:String): void
+    + getDinheiro(): double
+    + setDinheiro(dinheiro: doble): void
+    + atacar(id:int, monstro: Monstro)
+}
+
+class Monstro{
+    #fraqueza: String = "Impacto"
+    #ataque1: int
+    #ataque2: int
+    #ataque3: int
+    #ataque4: int
+    + Monstro()
+    + Monstro(fraqueza: String)
+    + getFraqueza(): String
+    + setFraqueza(fraqueza: String): void
+    + getAtaque1(): int
+    + setAtaque1(ataque1: int): void
+    + getAtaque2(): int
+    + setAtaque2(ataque2: int): void
+    + getAtaque3(): int
+    + setAtaque3(ataque3: int): void
+    + getAtaque4(): int
+    + setAtaque4(ataque4: int): void
+}
+
+class Habilidade{
+    #dano: int
+    #tipo: String
+    #nomeSkill: String
+    #custo: int
+    #idSkill: int
+    + Habilidade()
+    + getTipo(): String
+    + setTipo(tipo: String): void
+    + getDano(): int
+    + setDano(dano: int): void
+    + getNomeSkill(): String
+    + setNomeSkill(nomeSkill: String): void]
+    + getCusto(): int
+    + setCusto(custo: int): void
+    + getIdSkill(): int
+    + setIdSkill(idSkill: int): void
+    + Habilidade(dano:int, custo: int, nomeSkill: String)
+}
+
+class Database{
+    -databaseName: String
+    -connection: JdbcConnectionSource
+    + Database(databaseName: String)
+    + getConnection(): JdbcConnectionSource
+    + close(): void
+}
+
+class PlayerRepository{
+    -{static}database: Database
+    -{static}dao: Dao<Player, Integer>
+    -loadedPlayers: List<Player>
+    -loadedPlayer: Player
+    + PlayerRepository(database: Database)
+    + {static} setDatabase(database: Database): void
+    + create(player: Player): Player
+    + update(player: Player): void
+    + delete(player: Player): void
+    + loadFromId(in: int): Player
+    + loadAll(): List<Player>
+    + getLoadedPlayers(): List<Player>
+    + getLoadedPlayer(): Player
+}
+
+class MonstroRepository{
+    -{static}database: Database
+    -{static}dao: Dao<Monstro, Integer>
+    -loadedMonstros: List<Monstro>
+    -loadedMonstro: Monstro
+    + MonstroRepository(database: Database)
+    + {static} setDatabase(database: Database): void
+    + create(montro: Monstro): Monstro
+    + update(monstro: Monstro): void
+    + delete(monstro: Monstro): void
+    + loadFromId(id: int): Monstro
+    + loadAll(): List<Monstro>
+    + getLoadedMonstros(): List<Monstro>
+    + getLoadedMonstro(): List<Monstros>
+}
+
+class HabilidadeRepository{
+    -{static}database: Database
+    -{static}dao: Dao<Habilidade, Integer>
+    - loadedHabilidades: List<Habilidade>
+    - loadedHabilidade: Habilidade
+    + HabilidadeRepository (database: Database)
+    + {static} setDatabase(database: Database): void
+    + create(habilidade: Habilidade): Habilidade
+    + update(habilidade: Habilidade): void
+    + delete(habilidade: Habilidade): void
+    + loadFromId(id: int): Habilidade
+    + loadAll(): List<Habilidade>
+    + getLoadedHabilidades(): List<Habilidade>
+    + getLoadedHabilidade(): List<Habilidade>
+}
+class PlayerTest {
+    + {static} main(args : String[]) : void
+    + {static} testarVida() : void
+    + {static} testarNome() : void
+    + {static} testarDinheiro() : void
+    + {static} testarStamina() : void
+    + {static} testarAtributos() : void
+    + {static} testarDinheiroNegativo() : void
+    + {static} verificar(resultado : boolean, teste : String) : void
+}
+
+'Relacões Estruturais
+Entidade <|-- Player 
+Entidade <|-- Monstro
+Player "*"..> Monstro
+Player "*"..> Habilidade
+PlayerRepository --> Database
+MonstroRepository --> Database
+HabilidadeRepository --> Database
+PlayerRepository --> Player
+MonstroRepository --> Monstro
+HabilidadeRepository --> Habilidade
+Player ..> HabilidadeRepository
+PlayerTest ..> Player
+
+@enduml
